@@ -1,0 +1,15 @@
+name: cloud-frame-209
+services:
+  workbench:
+    build: .
+    image: cloud-frame-inspection:209
+    init: true
+    network_mode: bridge
+    environment:
+      CLOUDFRAME_DATA: /data
+    ports:
+      - "127.0.0.1:${CLOUDFRAME_WEB_PORT:-8429}:8080"
+    volumes:
+      - witness-library:/data
+volumes:
+  witness-library:
