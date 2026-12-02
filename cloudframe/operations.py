@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from . import colour, colour_change, cover, contours, inlets, lineaments, mosaic, patch_grid, native_check, objects, optical_quality, quality, reflectance, registration, render, routes, scale, texture, transects, sky
+from . import colour, colour_change, cover, contours, inlets, lineaments, mosaic, patch_grid, native_check, objects, optical_quality, quality, reflectance, registration, render, routes, scale, stereo, texture, transects, sky
 from .store import hash_data, json_text
 from .values import InputError, mapping, record_id, sequence
 
@@ -128,6 +128,8 @@ TOOLS = OrderedDict([
                            {"min_clearance_mm":.024}, None, "mm")),
     ("transport", Operation("Portable photo fidelity", "Photometry", 1, 1, "none", native_check.transport,
                            {"delta_limit":.05}, "unusual", "Lab distance")),
+    ("stereo-baseline", Operation("Stereo translation baseline order", "Fixed station", 1, 2, "none", stereo.stereo_baseline,
+                                  {"plan_baseline_m": .55}, "path", "original support")),
     ("colour-variation", Operation("Local colour variability", "Photometry", 1, 1, "polygon", native_check.contextual_colour_spread,
                                   {"averaging":3.5,"limit":5}, "unusual", "Lab chroma")),
 ])
